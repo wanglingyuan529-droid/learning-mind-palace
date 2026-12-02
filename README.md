@@ -34,9 +34,6 @@ learning-mind-palace/
 ├── 模板/                     ← 三种模板，复制就行
 ├── 索引/
 │   └── 学习进度.md           ← ★ 全局进度表（各科到哪了）
-├── 错题本/                   ← 做错的题（做对后删除，出卷时调用）
-│   ├── README.md             ← 规则：怎么记、怎么调用、怎么消灭
-│   ├── Java.md / MySQL.md / Docker.md / 英语.md
 └── .obsidian/                ← Obsidian 配置（风格、插件开关）
 ```
 
