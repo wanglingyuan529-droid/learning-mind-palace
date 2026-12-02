@@ -215,8 +215,8 @@ DELETE FROM emp;                -- 全删，表结构还在
 
 ## 5. 自测
 
-- [ ] 用三种写法各插一行，说出全字段写法为什么容易出错
-- [ ] 写一条只改一行的 UPDATE，再用 `SELECT` 验证
-- [ ] 故意写一条不带 WHERE 的 UPDATE（在测试表上），观察结果
-- [ ] `DELETE` 和 `TRUNCATE` 各清空一次，比较下一次插入的 id
-- [ ] 往 `TINYINT UNSIGNED` 列插 -1，把报错原文抄下来
+- [x] 用三种写法各插一行，说出全字段写法为什么容易出错
+- [x] 写一条只改一行的 UPDATE，再用 `SELECT` 验证
+- [x] 故意写一条不带 WHERE 的 UPDATE（在测试表上），观察结果
+- [x] `DELETE` 和 `TRUNCATE` 各清空一次，比较下一次插入的 id
+- [x] 往 `TINYINT UNSIGNED` 列插 -1，把报错原文抄下来
