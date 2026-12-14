@@ -47,15 +47,15 @@ MySQL / MariaDB（数据库）
 
 ### 1.3 旧教程→新写法对照表（重点看，全是我实测踩出来的）
 
-| 场景 | 2023/2024 教程写法 | 2026 现在的写法（3.5.18） |
-|------|-------------------|--------------------------|
-| Spring Boot 3 starter | `mybatis-plus-boot-starter` | **`mybatis-plus-spring-boot4-starter`**（SB4 用这个，3 用 `...boot3-starter`） |
-| IService 包名 | `com.baomidou.mybatisplus.extension.service.IService` | **`com.baomidou.mybatisplus.spring.service.IService`** ← 3.5.18 已搬家，旧包名编译不过 |
-| ServiceImpl 包名 | `...extension.service.impl.ServiceImpl` | **`...spring.service.impl.ServiceImpl`** |
-| JSON 字段处理器 | `JacksonTypeHandler` | **`Jackson3TypeHandler`**（SB4 用 Jackson 3，旧 handler 报 `NoClassDefFoundError: com/fasterxml/jackson/core/JacksonException`） |
-| 分页插件依赖 | 不用额外加 | **必须加 `mybatis-plus-jsqlparser`**（3.5.9+ 把插件改成可选依赖） |
-| Db 静态工具 | `Db.list(User.class, wrapper)` | **`Db.list(Wrappers.lambdaQuery(User.class)...)`**，wrapper 自己带实体类型，不再传 Class |
-| 注解 | `javax.annotation.Resource` | **`jakarta.annotation.Resource`**（SB3+ 全部换 jakarta 命名空间） |
+| 场景                    | 2023/2024 教程写法                                        | 2026 现在的写法（3.5.18）                                                                                                         |
+| --------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Spring Boot 3 starter | `mybatis-plus-boot-starter`                           | **`mybatis-plus-spring-boot4-starter`**（SB4 用这个，3 用 `...boot3-starter`）                                                    |
+| IService 包名           | `com.baomidou.mybatisplus.extension.service.IService` | **`com.baomidou.mybatisplus.spring.service.IService`** ← 3.5.18 已搬家，旧包名编译不过                                                |
+| ServiceImpl 包名        | `...extension.service.impl.ServiceImpl`               | **`...spring.service.impl.ServiceImpl`**                                                                                   |
+| JSON 字段处理器            | `JacksonTypeHandler`                                  | **`Jackson3TypeHandler`**（SB4 用 Jackson 3，旧 handler 报 `NoClassDefFoundError: com/fasterxml/jackson/core/JacksonException`） |
+| 分页插件依赖                | 不用额外加                                                 | **必须加 `mybatis-plus-jsqlparser`**（3.5.9+ 把插件改成可选依赖）                                                                        |
+| Db 静态工具               | `Db.list(User.class, wrapper)`                        | **`Db.list(Wrappers.lambdaQuery(User.class)...)`**，wrapper 自己带实体类型，不再传 Class                                               |
+| 注解                    | `javax.annotation.Resource`                           | **`jakarta.annotation.Resource`**（SB3+ 全部换 jakarta 命名空间）                                                                   |
 
 > 这 7 条全是 3.5.9~3.5.18 之间的真实变更。你照着 2024 年的视频敲，100% 会在这 7 个地方卡住。
 
